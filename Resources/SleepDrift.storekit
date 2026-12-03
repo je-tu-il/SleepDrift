@@ -1,0 +1,87 @@
+{
+  "identifier": "com.jetuil.sleepdrift.storekit",
+  "products": [
+    {
+      "displayPrice": "39.99",
+      "familyShareable": false,
+      "internalID": "NC0003",
+      "localizations": [
+        {
+          "description": "Pay once, sleep better forever",
+          "displayName": "Lifetime Unlock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.jetuil.sleepdrift.lifetime",
+      "referenceName": "Lifetime Unlock",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "PRO_GROUP",
+      "localizations": [],
+      "name": "Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "2.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "SUB0001",
+          "introductoryOffer": {
+            "internalID": "INTRO0001",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "3-day free trial, then $2.99/week",
+              "displayName": "Weekly Sleep Pro",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.jetuil.sleepdrift.weekly",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Weekly Sleep Pro",
+          "subscriptionGroupID": "PRO_GROUP",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "24.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "SUB0002",
+          "introductoryOffer": {
+            "internalID": "INTRO0002",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "3-day free trial \u00b7 Save 84%",
+              "displayName": "Yearly Sleep Pro",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.jetuil.sleepdrift.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Yearly Sleep Pro",
+          "subscriptionGroupID": "PRO_GROUP",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
