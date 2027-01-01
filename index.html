@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070B18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="SleepDrift — Procedural Sleep Soundscapes, 90-Minute REM Sleep Cycle Calculator & Morning Journal." />
+  <title>SleepDrift</title>
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="app-icon.png" alt="SleepDrift" class="brand-icon" />
+        <div>
+          <h1 class="brand-title" data-i18n="appName">SleepDrift</h1>
+          <p class="brand-sub" data-i18n="tagline">Ambiances sonores & cycles REM</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="plusHeaderBtn" class="pill-plus" type="button" aria-label="SleepDrift Plus">
+          <span class="spark">✦</span>
+          <span id="plusHeaderLabel">PLUS</span>
+        </button>
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">🇫🇷</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content">
+      <!-- TAB 1: MIXER -->
+      <section id="tab-mixer" class="tab-panel active" role="tabpanel">
+        <!-- Hero Visualizer & Transport -->
+        <div class="hero-card">
+          <div class="halo-wrap">
+            <svg class="halo-svg" viewBox="0 0 180 180" aria-hidden="true">
+              <defs>
+                <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.45" />
+                  <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#070B18" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle id="haloOuter" cx="90" cy="90" r="78" fill="url(#haloGrad)" />
+              <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(167,139,250,0.22)" stroke-width="1.5" />
+              <circle id="fadeRing" cx="90" cy="90" r="64" fill="none" stroke="#A78BFA" stroke-width="3"
+                stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1"
+                transform="rotate(-90 90 90)" />
+            </svg>
+            <button id="masterPlayBtn" class="play-orb" type="button" aria-label="Play or pause sleep mix">
+              <span id="playIcon" class="play-icon">▶</span>
+            </button>
+          </div>
+          <div class="hero-meta">
+            <div id="audioStatusBadge" class="status-pill" data-i18n="paused">En pause</div>
+            <div id="fadeCountdownBox" class="fade-countdown hidden">
+              <span data-i18n="fadeRemaining">Extinction douce dans</span>
+              <strong id="fadeCountdownText">30:00</strong>
+            </div>
+            <div class="master-vol-row">
+              <span class="vol-label" data-i18n="masterVolume">Volume général</span>
+              <input id="masterVolSlider" type="range" min="0" max="100" value="80" class="range-slider master-slider" />
+              <span id="masterVolVal" class="vol-val">80%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleep Fade-Out Timer -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">⏳ <span data-i18n="fadeTimer">Fondu progressif</span></h2>
+            <span id="activeFadeLabel" class="muted-tag" data-i18n="fadeOff">Continu</span>
+          </div>
+          <div id="fadeChips" class="chip-row"></div>
+        </div>
+
+        <!-- 5 Procedural Sound Layers -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🎚️ <span data-i18n="tabs.mixer">Ambiances</span></h2>
+            <button id="saveMixBtn" class="btn-ghost-sm" type="button">+ <span data-i18n="savePreset">Sauvegarder ce mix</span></button>
+          </div>
+          <div id="channelsList" class="channels-list"></div>
+        </div>
+
+        <!-- Built-in & Custom Presets -->
+        <div class="card">
+          <h2 class="card-title">🌌 <span data-i18n="presetsTitle">Ambiances prêtes</span></h2>
+          <div id="builtInPresets" class="preset-grid"></div>
+
+          <div class="divider"></div>
+          <h3 class="sub-title" data-i18n="customPresetsTitle">Mes mix personnalisés</h3>
+          <div id="customPresets" class="preset-grid"></div>
+        </div>
+
+        <!-- Subtle Ad Banner (hidden automatically for SleepDrift Plus subscribers) -->
+        <div id="adBannerSlot" class="ad-banner">
+          <div class="ad-copy">
+            <span class="ad-tag">AD</span>
+            <span data-i18n="adBannerLabel">Sponsorisé · Passez à SleepDrift Plus pour une nuit 100% sans pub</span>
+          </div>
+          <div class="ad-actions">
+            <button id="adRewardBtn" class="btn-soft-xs" type="button" data-i18n="rewardedCta">Pass 24h offert</button>
+            <button id="adUpgradeBtn" class="btn-accent-xs" type="button" data-i18n="adBannerCta">Enlever les pubs</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 90-MINUTE REM CYCLES -->
+      <section id="tab-cycles" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <h2 class="card-title">🌙 <span data-i18n="cyclesTitle">Calculateur de Cycles REM (90 min)</span></h2>
+          <p class="card-desc" data-i18n="cyclesSubtitle"></p>
+
+          <div class="segmented" role="tablist">
+            <button id="modeSleepNowBtn" class="seg-btn active" type="button" data-i18n="modeSleepNow">Je dors maintenant</button>
+            <button id="modeWakeAtBtn" class="seg-btn" type="button" data-i18n="modeWakeAt">Je me réveille à...</button>
+          </div>
+
+          <div id="wakePickerWrap" class="picker-wrap hidden">
+            <label for="wakeTimeInput" class="input-label" data-i18n="wakeTimeLabel">Heure de réveil souhaitée</label>
+            <input id="wakeTimeInput" type="time" value="07:00" class="time-input" />
+          </div>
+
+          <div class="latency-row">
+            <label for="latencySlider" class="input-label">
+              <span data-i18n="latencyLabel">Temps d’endormissement</span>:
+              <strong id="latencyValue">14</strong> <span data-i18n="minUnit">min</span>
+            </label>
+            <input id="latencySlider" type="range" min="5" max="45" value="14" class="range-slider" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 id="cycleResultsHeading" class="card-title" data-i18n="bestWakeTimes">Meilleures heures de réveil</h3>
+            <button id="quickFadeBtn" class="btn-ghost-sm" type="button">⏳ <span data-i18n="setFadeForCycle">Lancer fondu 30 min</span></button>
+          </div>
+          <div id="cycleResultsGrid" class="cycle-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MORNING SLEEP JOURNAL & 14-DAY SVG TREND -->
+      <section id="tab-journal" class="tab-panel" role="tabpanel">
+        <!-- Stats summary -->
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="statAvgQuality">Qualité moy.</span>
+            <strong id="statQuality" class="stat-val">—</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="statAvgEnergy">Énergie moy.</span>
+            <strong id="statEnergy" class="stat-val">—</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="statAvgHours">Durée moy.</span>
+            <strong id="statHours" class="stat-val">—</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label" data-i18n="statStreak">Série</span>
+            <strong id="statStreak" class="stat-val">0j</strong>
+          </div>
+        </div>
+
+        <!-- 14-Day SVG Trend Chart -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">📈 <span data-i18n="trendTitle">Évolution sur 14 jours</span></h2>
+            <div class="chart-legend">
+              <span class="leg-item"><i class="dot dot-q"></i><span data-i18n="legendQuality">Qualité</span></span>
+              <span class="leg-item"><i class="dot dot-e"></i><span data-i18n="legendEnergy">Énergie</span></span>
+            </div>
+          </div>
+          <div id="trendChartContainer" class="chart-box"></div>
+        </div>
+
+        <!-- Morning Logger Form -->
+        <div class="card">
+          <h2 class="card-title">☀️ <span data-i18n="logMorning">Enregistrer ma nuit</span></h2>
+          <form id="sleepLogForm" class="log-form">
+            <div class="rating-block">
+              <label class="input-label" data-i18n="sleepQuality">Qualité du sommeil</label>
+              <div id="qualityStars" class="star-row" data-field="quality"></div>
+            </div>
+            <div class="rating-block">
+              <label class="input-label" data-i18n="morningEnergy">Énergie au réveil</label>
+              <div id="energyStars" class="star-row" data-field="energy"></div>
+            </div>
+            <div class="form-row">
+              <label for="hoursSleptInput" class="input-label">
+                <span data-i18n="hoursSlept">Durée dormie (h)</span>: <strong id="hoursSleptVal">7.5h</strong>
+              </label>
+              <input id="hoursSleptInput" type="range" min="3" max="12" step="0.5" value="7.5" class="range-slider" />
+            </div>
+            <div class="form-row">
+              <label for="sleepNoteInput" class="input-label" data-i18n="sleepNote">Note rapide (optionnel)</label>
+              <input id="sleepNoteInput" type="text" maxlength="140" class="text-input" />
+            </div>
+            <button type="submit" class="btn-primary full-w" data-i18n="saveLog">Enregistrer la nuit</button>
+          </form>
+        </div>
+
+        <!-- Recent Nights List -->
+        <div class="card">
+          <h3 class="card-title" data-i18n="recentNights">Dernières nuits</h3>
+          <div id="recentLogsList" class="logs-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS -->
+      <section id="tab-settings" class="tab-panel" role="tabpanel">
+        <!-- Subscription Status Card -->
+        <div class="card plus-card">
+          <div class="card-head">
+            <h2 class="card-title">✦ <span data-i18n="subscriptionCardTitle">SleepDrift Plus</span></h2>
+            <span id="subStatusPill" class="status-pill">FREE</span>
+          </div>
+          <p id="subStatusDesc" class="card-desc"></p>
+          <div class="btn-stack">
+            <button id="settingsUpgradeBtn" class="btn-primary full-w" type="button" data-i18n="upgradeBtn">Essai gratuit 3 jours</button>
+            <button id="restoreBtn" class="btn-secondary full-w" type="button" data-i18n="restorePurchases">Restaurer les achats</button>
+          </div>
+        </div>
+
+        <div class="card settings-list">
+          <div class="setting-row">
+            <span data-i18n="language">Langue de l’application</span>
+            <div class="lang-switch-group">
+              <button id="setLangFr" class="chip-btn" type="button">🇫🇷 FR</button>
+              <button id="setLangEn" class="chip-btn" type="button">🇬🇧 EN</button>
+            </div>
+          </div>
+
+          <button id="replayOnboardingBtn" class="setting-action" type="button">
+            <span>✨ <span data-i18n="replayOnboarding">Revoir l’introduction</span></span>
+            <span class="chev">›</span>
+          </button>
+
+          <button id="exportJournalBtn" class="setting-action" type="button">
+            <span>📤 <span data-i18n="exportJournal">Exporter mon journal (JSON)</span></span>
+            <span class="chev">›</span>
+          </button>
+
+          <button id="openPrivacyBtn" class="setting-action" type="button">
+            <span>🛡️ <span data-i18n="privacyTerms">Confidentialité & Conditions</span></span>
+            <span class="chev">›</span>
+          </button>
+
+          <button id="resetDataBtn" class="setting-action danger" type="button">
+            <span>🗑️ <span data-i18n="resetData">Réinitialiser les données locales</span></span>
+            <span class="chev">›</span>
+          </button>
+        </div>
+
+        <p class="version-foot" data-i18n="versionLabel">Version 1.0.0 · 100% hors-ligne</p>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" role="tablist" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="mixer" type="button">
+        <span class="nav-ico">🎚️</span>
+        <span class="nav-txt" data-i18n="tabs.mixer">Ambiances</span>
+      </button>
+      <button class="nav-btn" data-tab="cycles" type="button">
+        <span class="nav-ico">🌙</span>
+        <span class="nav-txt" data-i18n="tabs.cycles">Cycles REM</span>
+      </button>
+      <button class="nav-btn" data-tab="journal" type="button">
+        <span class="nav-ico">📈</span>
+        <span class="nav-txt" data-i18n="tabs.journal">Journal</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" type="button">
+        <span class="nav-ico">⚙️</span>
+        <span class="nav-txt" data-i18n="tabs.settings">Réglages</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 3-Card Onboarding Modal -->
+  <div id="onboardingModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet onboarding-sheet">
+      <button id="onboardingSkipBtn" class="skip-btn" type="button" data-i18n="onboardingSkip">Passer</button>
+      <div id="onboardingIcon" class="ob-icon">🌙</div>
+      <h2 id="onboardingTitle" class="ob-title"></h2>
+      <p id="onboardingBody" class="ob-body"></p>
+      <div id="onboardingDots" class="ob-dots"></div>
+      <button id="onboardingNextBtn" class="btn-primary full-w" type="button"></button>
+    </div>
+  </div>
+
+  <!-- Paywall Modal -->
+  <div id="paywallModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet paywall-sheet">
+      <button id="paywallCloseBtn" class="close-x" type="button" aria-label="Close">✕</button>
+      <div class="pw-badge">✦ SLEEPDRIFT PLUS</div>
+      <h2 class="pw-title" data-i18n="paywall.title"></h2>
+      <p class="pw-sub" data-i18n="paywall.subtitle"></p>
+
+      <ul class="pw-features">
+        <li>✓ <span data-i18n="paywall.feat1"></span></li>
+        <li>✓ <span data-i18n="paywall.feat2"></span></li>
+        <li>✓ <span data-i18n="paywall.feat3"></span></li>
+        <li>✓ <span data-i18n="paywall.feat4"></span></li>
+      </ul>
+
+      <div class="plan-cards">
+        <button id="planAnnualBtn" class="plan-card selected" data-plan="annual" type="button">
+          <div class="plan-top">
+            <span class="plan-name" data-i18n="paywall.annualTitle"></span>
+            <strong class="plan-price" data-i18n="paywall.annualPrice"></strong>
+          </div>
+          <span class="plan-sub" data-i18n="paywall.annualSub"></span>
+        </button>
+
+        <button id="planMonthlyBtn" class="plan-card" data-plan="monthly" type="button">
+          <div class="plan-top">
+            <span class="plan-name" data-i18n="paywall.monthlyTitle"></span>
+            <strong class="plan-price" data-i18n="paywall.monthlyPrice"></strong>
+          </div>
+          <span class="plan-sub" data-i18n="paywall.monthlySub"></span>
+        </button>
+      </div>
+
+      <button id="subscribeCtaBtn" class="btn-primary full-w" type="button" data-i18n="paywall.startTrial"></button>
+      <button id="rewardedUnlockBtn" class="btn-secondary full-w" type="button" data-i18n="paywall.watchRewarded"></button>
+      <div class="pw-links">
+        <button id="pwRestoreBtn" class="link-btn" type="button" data-i18n="restorePurchases"></button>
+        <span>·</span>
+        <button id="pwLegalBtn" class="link-btn" type="button" data-i18n="privacyTerms"></button>
+      </div>
+      <p class="pw-legal" data-i18n="paywall.legal"></p>
+    </div>
+  </div>
+
+  <!-- Privacy Policy & Terms Modal -->
+  <div id="legalModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <button id="legalCloseBtn" class="close-x" type="button" aria-label="Close">✕</button>
+      <h2 class="modal-title" data-i18n="legalModalTitle"></h2>
+      <div id="legalBody" class="legal-body"></div>
+      <button id="legalOkBtn" class="btn-primary full-w" type="button">OK</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

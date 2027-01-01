@@ -1,0 +1,11 @@
+{
+  "appId": "com.jetuil.sleepdrift",
+  "appName": "SleepDrift",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

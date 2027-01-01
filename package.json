@@ -1,0 +1,20 @@
+{
+  "name": "sleepdrift",
+  "version": "1.0.0",
+  "description": "SleepDrift — Procedural Multi-Layer WebAudio Soundscape Mixer, 90-Minute REM Sleep Cycle Calculator & Morning Sleep Journal.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "npx --yes serve . -l 4173"
+  },
+  "keywords": [
+    "mobile",
+    "ios",
+    "android",
+    "capacitor",
+    "sleep",
+    "webaudio",
+    "rem-cycles"
+  ],
+  "license": "MIT"
+}

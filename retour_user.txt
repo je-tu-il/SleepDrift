@@ -1,0 +1,1 @@
+Projet mobile SleepDrift (com.jetuil.sleepdrift) — Convertir et packager en application native iPhone (iOS .ipa) et Samsung (Android .apk) via Capacitor 7 et le workflow GitHub Actions (.github/workflows/mobile.yml).
